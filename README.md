@@ -49,29 +49,3 @@ Internet (Client Browser / curl)
 * Restricted PostgreSQL application user (`agentic_user`) with least-privilege access to `agentic_db`.
 * Secrets kept exclusively in `.env` (excluded from Git via `.gitignore`). Only `.env.example` is tracked.
 * Automated PostgreSQL backups via `deploy/backup_db.sh`.
-
-## Deployment Summary
-
-```bash
-# 1. Clone repo on the VM into /opt/agentic-ai
-sudo -u agenticapp git clone <YOUR_GITHUB_REPO_URL> /opt/agentic-ai
-cd /opt/agentic-ai
-
-# 2. Set up Python virtual environment
-sudo -u agenticapp python3 -m venv venv
-sudo -u agenticapp ./venv/bin/pip install -r requirements.txt
-
-# 3. Configure environment variables
-sudo -u agenticapp cp .env.example .env
-sudo -u agenticapp nano .env
-sudo chmod 600 .env
-
-# 4. Enable systemd service and Nginx reverse proxy
-sudo cp deploy/agentic-ai.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now agentic-ai
-sudo cp deploy/nginx-agentic.conf /etc/nginx/sites-available/agentic-ai
-sudo ln -sf /etc/nginx/sites-available/agentic-ai /etc/nginx/sites-enabled/agentic-ai
-sudo rm -f /etc/nginx/sites-enabled/default
-sudo nginx -t && sudo systemctl reload nginx
-```

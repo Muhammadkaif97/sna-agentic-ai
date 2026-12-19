@@ -1,0 +1,16 @@
+[Unit]
+Description=Cloud Agentic AI FastAPI Service
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=agenticapp
+Group=agenticapp
+WorkingDirectory=/opt/agentic-ai
+EnvironmentFile=/opt/agentic-ai/.env
+ExecStart=/opt/agentic-ai/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
